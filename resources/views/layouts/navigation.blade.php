@@ -5,7 +5,7 @@
                 <div class="shrink-0 flex items-center">
                     <a href="{{ route('dashboard') }}" class="flex items-center gap-2">
                         <div class="w-8 h-8 bg-gradient-to-br from-indigo-500 to-teal-400 rounded-lg flex items-center justify-center text-white font-bold text-sm">T</div>
-                        <span class="text-lg font-bold text-gray-800 dark:text-white">TaskFlow</span>
+                        <span class="text-lg font-bold text-gray-800 dark:text-white">Task Management</span>
                     </a>
                 </div>
                 <div class="hidden space-x-1 sm:-my-px sm:ms-8 sm:flex sm:items-center">
