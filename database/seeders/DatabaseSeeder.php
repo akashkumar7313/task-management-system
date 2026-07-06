@@ -16,12 +16,6 @@ class DatabaseSeeder extends Seeder
             'password' => bcrypt('password'),
         ]);
 
-        User::factory()->create([
-            'name' => 'Akash Kumar',
-            'email' => 'akash@singsys.com',
-            'password' => bcrypt('password'),
-        ]);
-
         $titles = [
             'Complete project proposal for Q3',
             'Fix login page responsive bug',
@@ -85,8 +79,6 @@ class DatabaseSeeder extends Seeder
             ]);
         }
 
-        Task::factory(10)->create([
-            'user_id' => User::where('email', 'akash@singsys.com')->first()->id,
-        ]);
+
     }
 }
