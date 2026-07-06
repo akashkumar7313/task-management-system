@@ -1,62 +1,51 @@
 <x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">{{ __('Edit Task') }}</h2>
-    </x-slot>
+    <x-slot name="header">Edit Task</x-slot>
 
-    <div class="py-12">
-        <div class="max-w-3xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
-                <div class="p-6">
-                    <form method="POST" action="{{ route('tasks.update', $task) }}">
+    <div class="py-8">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
+                <div class="p-6 sm:p-8">
+                    <form method="POST" action="{{ route('tasks.update', $task) }}" class="space-y-6">
                         @csrf @method('PUT')
-
-                        <div class="mb-4">
-                            <label class="block text-sm font-medium text-gray-700">Title</label>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">Title</label>
                             <input type="text" name="title" value="{{ old('title', $task->title) }}"
-                                   class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
-                            @error('title') <p class="text-red-500 text-sm mt-1">{{ $message }}</p> @enderror
+                                   class="w-full rounded-xl border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white focus:border-indigo-500 focus:ring-indigo-500">
+                            @error('title') <p class="mt-1.5 text-sm text-red-500">{{ $message }}</p> @enderror
                         </div>
-
-                        <div class="mb-4">
-                            <label class="block text-sm font-medium text-gray-700">Description</label>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">Description</label>
                             <textarea name="description" rows="4"
-                                      class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">{{ old('description', $task->description) }}</textarea>
-                            @error('description') <p class="text-red-500 text-sm mt-1">{{ $message }}</p> @enderror
+                                      class="w-full rounded-xl border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white focus:border-indigo-500 focus:ring-indigo-500">{{ old('description', $task->description) }}</textarea>
+                            @error('description') <p class="mt-1.5 text-sm text-red-500">{{ $message }}</p> @enderror
                         </div>
-
-                        <div class="mb-4">
-                            <label class="block text-sm font-medium text-gray-700">Due Date</label>
-                            <input type="date" name="due_date" value="{{ old('due_date', $task->due_date->format('Y-m-d')) }}"
-                                   class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
-                            @error('due_date') <p class="text-red-500 text-sm mt-1">{{ $message }}</p> @enderror
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">Priority</label>
+                                <select name="priority"
+                                        class="w-full rounded-xl border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white focus:border-indigo-500 focus:ring-indigo-500">
+                                    <option value="Low" @selected(old('priority', $task->priority) === 'Low')>Low</option>
+                                    <option value="Medium" @selected(old('priority', $task->priority) === 'Medium')>Medium</option>
+                                    <option value="High" @selected(old('priority', $task->priority) === 'High')>High</option>
+                                </select>
+                                @error('priority') <p class="mt-1.5 text-sm text-red-500">{{ $message }}</p> @enderror
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">Due Date</label>
+                                <input type="date" name="due_date" value="{{ old('due_date', $task->due_date ? date('Y-m-d', strtotime($task->due_date)) : '') }}"
+                                       class="w-full rounded-xl border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white focus:border-indigo-500 focus:ring-indigo-500">
+                                @error('due_date') <p class="mt-1.5 text-sm text-red-500">{{ $message }}</p> @enderror
+                            </div>
                         </div>
-
-                        <div class="mb-4">
-                            <label class="block text-sm font-medium text-gray-700">Priority</label>
-                            <select name="priority"
-                                    class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
-                                <option value="Low" {{ old('priority', $task->priority) == 'Low' ? 'selected' : '' }}>Low</option>
-                                <option value="Medium" {{ old('priority', $task->priority) == 'Medium' ? 'selected' : '' }}>Medium</option>
-                                <option value="High" {{ old('priority', $task->priority) == 'High' ? 'selected' : '' }}>High</option>
-                            </select>
-                            @error('priority') <p class="text-red-500 text-sm mt-1">{{ $message }}</p> @enderror
-                        </div>
-
-                        <div class="mb-4">
-                            <label class="block text-sm font-medium text-gray-700">Status</label>
-                            <select name="status"
-                                    class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
-                                <option value="Pending" {{ old('status', $task->status) == 'Pending' ? 'selected' : '' }}>Pending</option>
-                                <option value="Completed" {{ old('status', $task->status) == 'Completed' ? 'selected' : '' }}>Completed</option>
-                            </select>
-                            @error('status') <p class="text-red-500 text-sm mt-1">{{ $message }}</p> @enderror
-                        </div>
-
-                        <div class="flex justify-end gap-4">
-                            <a href="{{ route('tasks.index') }}"
-                               class="px-4 py-2 bg-gray-500 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-gray-400">Cancel</a>
+                        <div class="flex items-center gap-3 pt-2">
                             <button type="submit"
-                                    class="px-4 py-2 bg-indigo-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-indigo-500">Update Task</button>
+                                    class="px-6 py-2.5 bg-gradient-to-r from-indigo-500 to-teal-500 text-white text-sm font-medium rounded-xl hover:from-indigo-600 hover:to-teal-600 shadow-sm hover:shadow-md transition-all">
+                                Update Task
+                            </button>
+                            <a href="{{ route('tasks.index') }}"
+                               class="px-5 py-2.5 bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400 text-sm font-medium rounded-xl hover:bg-gray-200 dark:hover:bg-gray-600 transition-all">
+                                Cancel
+                            </a>
                         </div>
                     </form>
                 </div>

@@ -1,70 +1,54 @@
 <x-app-layout>
-    <x-slot name="header">
-        <div class="flex justify-between items-center">
-            <h2 class="font-semibold text-xl text-gray-800 leading-tight">{{ $task->title }}</h2>
-            <a href="{{ route('tasks.index') }}" class="text-indigo-600 hover:text-indigo-900">&larr; Back to Tasks</a>
-        </div>
-    </x-slot>
+    <x-slot name="header">{{ $task->title }}</x-slot>
 
-    <div class="py-12">
-        <div class="max-w-3xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
-                <div class="p-6">
-                    <dl class="grid grid-cols-1 gap-4">
-                        <div>
-                            <dt class="text-sm font-medium text-gray-500">Title</dt>
-                            <dd class="mt-1 text-lg text-gray-900">{{ $task->title }}</dd>
-                        </div>
-                        <div>
-                            <dt class="text-sm font-medium text-gray-500">Description</dt>
-                            <dd class="mt-1 text-gray-700">{{ $task->description ?? 'No description' }}</dd>
-                        </div>
-                        <div>
-                            <dt class="text-sm font-medium text-gray-500">Due Date</dt>
-                            <dd class="mt-1 text-gray-900">{{ $task->due_date->format('d M Y') }}</dd>
-                        </div>
-                        <div>
-                            <dt class="text-sm font-medium text-gray-500">Priority</dt>
-                            <dd class="mt-1">
-                                @php
-                                    $priorityColors = ['Low' => 'bg-green-100 text-green-800', 'Medium' => 'bg-yellow-100 text-yellow-800', 'High' => 'bg-red-100 text-red-800'];
-                                @endphp
-                                <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full {{ $priorityColors[$task->priority] }}">
-                                    {{ $task->priority }}
-                                </span>
-                            </dd>
-                        </div>
-                        <div>
-                            <dt class="text-sm font-medium text-gray-500">Status</dt>
-                            <dd class="mt-1">
-                                @if($task->status === 'Completed')
-                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Completed</span>
-                                @else
-                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">Pending</span>
-                                @endif
-                            </dd>
-                        </div>
-                        <div>
-                            <dt class="text-sm font-medium text-gray-500">Created</dt>
-                            <dd class="mt-1 text-gray-700">{{ $task->created_at->format('d M Y, h:i A') }}</dd>
-                        </div>
-                    </dl>
+    <div class="py-8">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
+                <div class="p-6 sm:p-8 space-y-6">
+                    <div class="flex flex-wrap gap-2">
+                        @php
+                            $pColors = ['Low' => 'bg-gray-100 text-gray-600 dark:bg-gray-700 dark:text-gray-300', 'Medium' => 'bg-amber-50 text-amber-600 dark:bg-amber-900/30 dark:text-amber-400', 'High' => 'bg-red-50 text-red-600 dark:bg-red-900/30 dark:text-red-400'];
+                            $sColors = ['Completed' => 'bg-green-50 text-green-600 dark:bg-green-900/30 dark:text-green-400', 'Pending' => 'bg-amber-50 text-amber-600 dark:bg-amber-900/30 dark:text-amber-400'];
+                        @endphp
+                        <span class="inline-flex items-center px-3 py-1 rounded-lg text-xs font-medium {{ $pColors[$task->priority] }}">{{ $task->priority }}</span>
+                        <span class="inline-flex items-center gap-1 px-3 py-1 rounded-lg text-xs font-medium {{ $sColors[$task->status] }}">
+                            {{ $task->status === 'Completed' ? '✓' : '○' }} {{ $task->status }}
+                        </span>
+                    </div>
 
-                    <div class="mt-6 flex gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1.5">Description</label>
+                        <p class="text-gray-700 dark:text-gray-300 leading-relaxed">{{ $task->description ?? 'No description provided.' }}</p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1.5">Due Date</label>
+                            <p class="text-gray-700 dark:text-gray-300">{{ $task->due_date ? date('d M Y', strtotime($task->due_date)) : 'Not set' }}</p>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1.5">Created</label>
+                            <p class="text-gray-700 dark:text-gray-300">{{ $task->created_at->format('d M Y, h:i A') }}</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-3 pt-4 border-t border-gray-100 dark:border-gray-700">
                         <a href="{{ route('tasks.edit', $task) }}"
-                           class="px-4 py-2 bg-yellow-500 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-yellow-400">Edit</a>
-                        <form method="POST" action="{{ route('tasks.toggle-status', $task) }}" class="inline">
-                            @csrf @method('PATCH')
+                           class="px-5 py-2.5 bg-gradient-to-r from-indigo-500 to-teal-500 text-white text-sm font-medium rounded-xl hover:from-indigo-600 hover:to-teal-600 shadow-sm hover:shadow-md transition-all inline-flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                            Edit
+                        </a>
+                        <form action="{{ route('tasks.toggle-status', $task) }}" method="POST">
+                            @csrf
                             <button type="submit"
-                                    class="px-4 py-2 bg-indigo-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-indigo-500">
-                                {{ $task->status === 'Pending' ? 'Mark Completed' : 'Reopen' }}
+                                    class="px-5 py-2.5 rounded-xl text-sm font-medium transition-all {{ $task->status === 'Completed' ? 'bg-amber-50 text-amber-600 hover:bg-amber-100 dark:bg-amber-900/20 dark:text-amber-400' : 'bg-green-50 text-green-600 hover:bg-green-100 dark:bg-green-900/20 dark:text-green-400' }}">
+                                {{ $task->status === 'Completed' ? 'Mark as Pending' : 'Mark as Completed' }}
                             </button>
                         </form>
-                        <form method="POST" action="{{ route('tasks.destroy', $task) }}" class="inline" onsubmit="return confirm('Delete this task?')">
-                            @csrf @method('DELETE')
-                            <button type="submit"
-                                    class="px-4 py-2 bg-red-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-red-500">Delete</button>
-                        </form>
+                        <a href="{{ route('tasks.index') }}"
+                           class="px-4 py-2.5 bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400 text-sm font-medium rounded-xl hover:bg-gray-200 dark:hover:bg-gray-600 transition-all">
+                            Back
+                        </a>
                     </div>
                 </div>
             </div>
