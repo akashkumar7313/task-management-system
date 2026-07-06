@@ -39,7 +39,7 @@
                             Edit
                         </a>
                         <form action="{{ route('tasks.toggle-status', $task) }}" method="POST">
-                            @csrf
+                            @csrf @method('PATCH')
                             <button type="submit"
                                     class="px-5 py-2.5 rounded-xl text-sm font-medium transition-all {{ $task->status === 'Completed' ? 'bg-amber-50 text-amber-600 hover:bg-amber-100 dark:bg-amber-900/20 dark:text-amber-400' : 'bg-green-50 text-green-600 hover:bg-green-100 dark:bg-green-900/20 dark:text-green-400' }}">
                                 {{ $task->status === 'Completed' ? 'Mark as Pending' : 'Mark as Completed' }}

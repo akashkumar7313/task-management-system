@@ -100,7 +100,7 @@
                                         <td class="px-6 py-4 text-right">
                                             <div class="flex items-center justify-end gap-2">
                                                 <form action="{{ route('tasks.toggle-status', $task) }}" method="POST">
-                                                    @csrf
+                                                    @csrf @method('PATCH')
                                                     <button type="submit"
                                                             class="p-2 rounded-lg {{ $task->status === 'Completed' ? 'text-amber-500 hover:bg-amber-50 dark:hover:bg-amber-900/20' : 'text-green-500 hover:bg-green-50 dark:hover:bg-green-900/20' }} transition-colors"
                                                             title="{{ $task->status === 'Completed' ? 'Mark pending' : 'Mark complete' }}">
