@@ -16,9 +16,9 @@ class TaskRequest extends FormRequest
         return [
             'title' => 'required|string|max:255',
             'description' => 'nullable|string',
-            'due_date' => 'required|date',
+            'due_date' => 'nullable|date',
             'priority' => 'required|in:Low,Medium,High',
-            'status' => 'required|in:Pending,Completed',
+            'status' => 'nullable|in:Pending,Completed',
         ];
     }
 
@@ -26,9 +26,7 @@ class TaskRequest extends FormRequest
     {
         return [
             'title.required' => 'The task title is required.',
-            'due_date.required' => 'Please provide a due date.',
             'priority.required' => 'Please select a priority level.',
-            'status.required' => 'Please select a status.',
         ];
     }
 }

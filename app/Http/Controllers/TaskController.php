@@ -35,7 +35,9 @@ class TaskController extends Controller
 
     public function store(TaskRequest $request)
     {
-        Auth::user()->tasks()->create($request->validated());
+        $data = $request->validated();
+        $data['status'] ??= 'Pending';
+        Auth::user()->tasks()->create($data);
 
         return redirect()->route('tasks.index')->with('success', 'Task created successfully.');
     }

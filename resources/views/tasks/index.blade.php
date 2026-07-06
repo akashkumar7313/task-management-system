@@ -4,36 +4,50 @@
     <div class="py-8">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
+                @if(session('success'))
+                    <div class="mx-5 mt-5 px-4 py-3 rounded-xl bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 text-sm font-medium text-green-600 dark:text-green-400 flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                        {{ session('success') }}
+                    </div>
+                @endif
+
                 <div class="p-5 border-b border-gray-100 dark:border-gray-700">
-                    <form method="GET" action="{{ route('tasks.index') }}" class="flex flex-col sm:flex-row gap-3">
-                        <div class="flex-1">
-                            <input type="text" name="search" placeholder="Search tasks..." value="{{ request('search') }}"
-                                   class="w-full rounded-xl border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white focus:border-indigo-500 focus:ring-indigo-500">
-                        </div>
-                        <select name="priority"
-                                class="rounded-xl border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white focus:border-indigo-500 focus:ring-indigo-500">
-                            <option value="">All Priorities</option>
-                            <option value="Low" @selected(request('priority') === 'Low')>Low</option>
-                            <option value="Medium" @selected(request('priority') === 'Medium')>Medium</option>
-                            <option value="High" @selected(request('priority') === 'High')>High</option>
-                        </select>
-                        <select name="status"
-                                class="rounded-xl border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white focus:border-indigo-500 focus:ring-indigo-500">
-                            <option value="">All Statuses</option>
-                            <option value="Pending" @selected(request('status') === 'Pending')>Pending</option>
-                            <option value="Completed" @selected(request('status') === 'Completed')>Completed</option>
-                        </select>
-                        <button type="submit"
-                                class="px-5 py-2.5 bg-gradient-to-r from-indigo-500 to-teal-500 text-white text-sm font-medium rounded-xl hover:from-indigo-600 hover:to-teal-600 transition-all">
-                            Filter
-                        </button>
-                        @if(request()->anyFilled(['search', 'priority', 'status']))
-                            <a href="{{ route('tasks.index') }}"
-                               class="px-4 py-2.5 bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400 text-sm font-medium rounded-xl hover:bg-gray-200 dark:hover:bg-gray-600 transition-all inline-flex items-center">
-                                Clear
-                            </a>
-                        @endif
-                    </form>
+                    <div class="flex flex-col sm:flex-row gap-3 items-start sm:items-center">
+                        <form method="GET" action="{{ route('tasks.index') }}" class="flex flex-col sm:flex-row gap-3 flex-1 w-full">
+                            <div class="flex-1">
+                                <input type="text" name="search" placeholder="Search tasks..." value="{{ request('search') }}"
+                                       class="w-full rounded-xl border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white focus:border-indigo-500 focus:ring-indigo-500">
+                            </div>
+                            <select name="priority"
+                                    class="rounded-xl border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white focus:border-indigo-500 focus:ring-indigo-500">
+                                <option value="">All Priorities</option>
+                                <option value="Low" @selected(request('priority') === 'Low')>Low</option>
+                                <option value="Medium" @selected(request('priority') === 'Medium')>Medium</option>
+                                <option value="High" @selected(request('priority') === 'High')>High</option>
+                            </select>
+                            <select name="status"
+                                    class="rounded-xl border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white focus:border-indigo-500 focus:ring-indigo-500">
+                                <option value="">All Statuses</option>
+                                <option value="Pending" @selected(request('status') === 'Pending')>Pending</option>
+                                <option value="Completed" @selected(request('status') === 'Completed')>Completed</option>
+                            </select>
+                            <button type="submit"
+                                    class="px-5 py-2.5 bg-gradient-to-r from-indigo-500 to-teal-500 text-white text-sm font-medium rounded-xl hover:from-indigo-600 hover:to-teal-600 transition-all">
+                                Filter
+                            </button>
+                            @if(request()->anyFilled(['search', 'priority', 'status']))
+                                <a href="{{ route('tasks.index') }}"
+                                   class="px-4 py-2.5 bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400 text-sm font-medium rounded-xl hover:bg-gray-200 dark:hover:bg-gray-600 transition-all inline-flex items-center">
+                                    Clear
+                                </a>
+                            @endif
+                        </form>
+                        <a href="{{ route('tasks.create') }}"
+                           class="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-indigo-500 to-teal-500 text-white text-sm font-medium rounded-xl hover:from-indigo-600 hover:to-teal-600 shadow-sm hover:shadow-md transition-all shrink-0">
+                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                            New Task
+                        </a>
+                    </div>
                 </div>
 
                 <div class="overflow-x-auto">
@@ -131,14 +145,6 @@
                         </div>
                     @endif
                 </div>
-            </div>
-
-            <div class="mt-5 flex justify-end">
-                <a href="{{ route('tasks.create') }}"
-                   class="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-indigo-500 to-teal-500 text-white text-sm font-medium rounded-xl hover:from-indigo-600 hover:to-teal-600 shadow-sm hover:shadow-md transition-all">
-                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-                    New Task
-                </a>
             </div>
         </div>
     </div>
