@@ -13,19 +13,20 @@
 
                 <div class="p-5 border-b border-gray-100 dark:border-gray-700">
                     <div class="flex flex-col sm:flex-row gap-3 items-start sm:items-center">
-                        <form method="GET" action="{{ route('tasks.index') }}" class="flex flex-col sm:flex-row gap-3 flex-1 w-full">
+                         <form method="GET" action="{{ route('tasks.index') }}" id="search-form" class="flex flex-col sm:flex-row gap-3 flex-1 w-full">
                             <div class="flex-1">
                                 <input type="text" name="search" placeholder="Search tasks..." value="{{ request('search') }}"
-                                       class="w-full rounded-xl border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white focus:border-indigo-500 focus:ring-indigo-500">
+                                       class="w-full rounded-xl border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white focus:border-indigo-500 focus:ring-indigo-500"
+                                       oninput="clearTimeout(this.debounce); this.debounce=setTimeout(()=>this.form.submit(), 400)">
                             </div>
-                            <select name="priority"
+                            <select name="priority" onchange="this.form.submit()"
                                     class="rounded-xl border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white focus:border-indigo-500 focus:ring-indigo-500">
                                 <option value="">All Priorities</option>
                                 <option value="Low" @selected(request('priority') === 'Low')>Low</option>
                                 <option value="Medium" @selected(request('priority') === 'Medium')>Medium</option>
                                 <option value="High" @selected(request('priority') === 'High')>High</option>
                             </select>
-                            <select name="status"
+                            <select name="status" onchange="this.form.submit()"
                                     class="rounded-xl border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white focus:border-indigo-500 focus:ring-indigo-500">
                                 <option value="">All Statuses</option>
                                 <option value="Pending" @selected(request('status') === 'Pending')>Pending</option>
